@@ -183,7 +183,7 @@ arch -x86_64 "$OUT/link-macos-arm64_x86_64" 2>/dev/null && echo "  macOS x86_64 
 # Compact unwind encodes at most three personality routines per image. A second Rust static
 # library brings its own rust_eh_personality and the host brings __objc_personality_v0 and
 # __gxx_personality_v0, so this links only if ours coalesces with the other Rust copy
-# (AetherEngine#752). Both link orders, and the panic selftest must still pass in the result.
+# (upstream engine #752). Both link orders, and the panic selftest must still pass in the result.
 echo
 echo "======== next to a second Rust library, Objective-C and C++"
 cat >"$OUT/other_rust.rs" <<'EOF'

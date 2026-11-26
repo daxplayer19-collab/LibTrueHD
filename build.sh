@@ -38,7 +38,7 @@ command -v rustup >/dev/null || { echo "ERROR: rustup not found (https://rustup.
 command -v xcodebuild >/dev/null || { echo "ERROR: Xcode command line tools not found" >&2; exit 1; }
 command -v python3 >/dev/null || { echo "ERROR: python3 not found" >&2; exit 1; }
 
-# Minimum OS versions of the consumer (AetherEngine). rustc reads these for Apple targets and
+# Minimum OS versions of the consumer (DaxEngine). rustc reads these for Apple targets and
 # records them in every object's LC_BUILD_VERSION.
 export MACOSX_DEPLOYMENT_TARGET=15.0
 export IPHONEOS_DEPLOYMENT_TARGET=18.0
@@ -120,7 +120,7 @@ PY
 # The personality is the exception. A local copy is a second personality routine in the image,
 # and compact unwind encodes at most three per image: two Rust copies plus a host's own
 # __objc_personality_v0 and __gxx_personality_v0 fail the link with "Too many personality
-# routines" (AetherEngine#752). Exported weak, it coalesces with another Rust library's copy (the
+# routines" (upstream engine #752). Exported weak, it coalesces with another Rust library's copy (the
 # strong one wins, or the first weak one) and every Rust frame in the app shares one routine;
 # alone, this copy serves. Only the routine is shared, panics stay inside this library: every
 # exported function catches them, and `truehd_atmos_selftest` checks that in the final link.

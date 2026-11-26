@@ -1,11 +1,14 @@
 # LibTrueHD
 
+> **Modified copy.** This is a frozen copy of [LibTrueHD](https://github.com/superuser404notfound/LibTrueHD) 3.2.0, kept for Dax Connect.
+> Changed on 2026-11-26: the docs and comments name the engine that uses it, DaxEngine. The code and the prebuilt library are unchanged. The license is unchanged: see LICENSE.
+
 A C-callable decoder for lossless object-based audio on Apple platforms: Dolby TrueHD streams,
 including the Dolby Atmos object presentation: the bed channels, up to 15 dynamic objects, and the
 object audio metadata (OAMD) that positions them, with sample-accurate update timing. It ships as
 `TrueHD.xcframework` with a Swift package, for iOS, tvOS, macOS and visionOS.
 
-Used by [AetherEngine](https://github.com/superuser404notfound/AetherEngine) to keep TrueHD Atmos
+Used by [DaxEngine](https://github.com/daxplayer19-collab/DaxEngine) to keep TrueHD Atmos
 heights on Apple TV and iPhone: Apple devices cannot bitstream TrueHD, so the engine renders the
 decoded objects into a speaker bed and delivers it as Apple Positional Audio, which tvOS sends to an
 Atmos receiver as Dolby MAT and iOS renders as Spatial Audio.
@@ -20,7 +23,7 @@ decoded block sits in the input (needed to place audio on a timeline after a see
 timing per ETSI TS 103 420 clause 5.3, and the Apple packaging.
 
 Written by [Quick104](https://github.com/Quick104) for [Silo](https://github.com/Silo-Server) as
-SiloObjectAudio, transferred here in October 2026 ([AetherEngine#731](https://github.com/superuser404notfound/AetherEngine/issues/731)). Releases before 2.0.0 carry
+SiloObjectAudio, transferred here in October 2026 (upstream engine issue #731). Releases before 2.0.0 carry
 the old product name.
 
 ## Use
