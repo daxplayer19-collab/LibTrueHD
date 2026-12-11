@@ -1,7 +1,7 @@
 # LibTrueHD
 
-> **Modified copy.** This is a frozen copy of [LibTrueHD](https://github.com/superuser404notfound/LibTrueHD) 3.2.0, kept for Dax Connect.
-> Changed on 2026-11-26: the docs and comments name the engine that uses it, DaxEngine. The code and the prebuilt library are unchanged. The license is unchanged: see LICENSE.
+> **Modified copy.** This is a frozen copy of [LibTrueHD](https://github.com/superuser404notfound/LibTrueHD) 3.2.1, kept for Cobalt.
+> Updated on 2026-12-11: merged upstream 3.2.1 (iOS/tvOS 17.4, macOS 14.4 floor); docs and comments name DaxEngine. The code and the prebuilt library are unchanged. The license is unchanged: see LICENSE.
 
 A C-callable decoder for lossless object-based audio on Apple platforms: Dolby TrueHD streams,
 including the Dolby Atmos object presentation: the bed channels, up to 15 dynamic objects, and the
@@ -29,7 +29,7 @@ the old product name.
 ## Use
 
 ```swift
-.package(url: "https://github.com/superuser404notfound/LibTrueHD", .upToNextMinor(from: "3.2.0")),
+.package(url: "https://github.com/superuser404notfound/LibTrueHD", .upToNextMinor(from: "3.2.1")),
 // target dependency:
 .product(name: "TrueHD", package: "LibTrueHD"),
 ```
@@ -85,7 +85,7 @@ Requires Xcode and rustup. The toolchain and targets are pinned in `rust-toolcha
 Rust; every Apple target used here ships a prebuilt std). The script builds each slice with fat
 LTO, prelinks it so only the `truehd_atmos_*` functions and a weak `rust_eh_personality` are global (so it links next to other
 Rust static libraries such as LibDovi, and shares their personality routine: compact unwind encodes at most three per image), and assembles the xcframework. Source paths are remapped
-so the binaries carry no build-machine paths. Minimum OS: iOS 18, tvOS 18, macOS 15, visionOS 1.
+so the binaries carry no build-machine paths. Minimum OS: iOS 17.4, tvOS 17.4, macOS 14.4, visionOS 1.
 
 ## Verify
 
